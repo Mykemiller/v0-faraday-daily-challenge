@@ -167,3 +167,10 @@ test("no model name is hardcoded in the platform worker or handlers (P13-B)", ()
   }
   assert.deepEqual(Object.keys(AGENT_HANDLERS), [], "no agent handler ships with the platform");
 });
+
+test("agent worker route fails closed without CRON_SECRET", () => {
+  const src = fs.readFileSync(path.join(HERE, "../../app/api/cron/agent-worker/route.ts"), "utf8")
+    .split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
+  assert.match(src, /if \(!secret\)\s*\n?\s*return Response\.json\([^)]*status: 503/s);
+  assert.doesNotMatch(src, /if \(secret && /, "must not use the fail-open guard");
+});

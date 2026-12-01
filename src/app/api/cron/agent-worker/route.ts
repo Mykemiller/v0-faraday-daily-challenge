@@ -6,7 +6,11 @@
 // events and reaps dead leases; this route only does the work. An agent with no
 // registered handler is skipped without claiming its events.
 //
-// Auth: CRON_SECRET Bearer, same pattern as the other cron routes.
+// Auth: CRON_SECRET Bearer. Unlike the older cron routes this one FAILS CLOSED:
+// with no CRON_SECRET configured it refuses to run (503), because a public call
+// here can spend Anthropic tokens once agents have handlers. (Measured
+// 2026-12-01: CRON_SECRET was not set in the Vercel project, so every
+// `if (secret && …)` cron route answered unauthenticated callers.)
 
 import { PlatformClient, platformSvc } from "@/lib/agent-platform/client";
 import { AGENT_HANDLERS } from "@/lib/agent-platform/handlers";
@@ -17,7 +21,9 @@ export const maxDuration = 300;
 
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
-  if (secret && request.headers.get("authorization") !== `Bearer ${secret}`)
+  if (!secret)
+    return Response.json({ ok: false, error: "CRON_SECRET not set; agent worker refuses to run unauthenticated" }, { status: 503 });
+  if (request.headers.get("authorization") !== `Bearer ${secret}`)
     return new Response("Unauthorized", { status: 401 });
 
   const s = platformSvc();
