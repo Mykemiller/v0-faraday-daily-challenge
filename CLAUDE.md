@@ -68,6 +68,14 @@ twice. Otherwise make the call, state it in the PR, and keep going.
 3. Notion Run Log row: Status, PR, Prod changes (UTC times), Human actions left (target: none).
 4. Final message ends with a one-sentence summary.
 
+## Always-on agents run on the agent platform (FDY-376 · AOA-00, 2026-12-01)
+
+- Agent state lives in `public.agent_*` (Supabase). Write ONLY through the `agent_*` RPCs (`agent_enqueue`, `agent_begin_run`, `agent_record_call`, `agent_end_run`, …); every table is RLS-on, service-role only. Evidence: `docs/aoa00/`.
+- A run ends one of three ways — `message`, `silent`, `ask_myke` — via `agent_end_run`. Never leave a run `running`; the 15-min lease + `agent-platform-tick` (pg_cron, every minute) reap it.
+- No model name in agent code: steps resolve through `agent_model_routing` (append-only, reason required). Every Claude call is logged with `agent_record_call` (five token counts; cost computed in the DB). Fable needs an approved `fable_use` question.
+- New agent = handler in `src/lib/agent-platform/handlers.ts` + routing rows + `spec_version`; it stays `enabled=false`, `L0` until Myke promotes it.
+- `academy_agent_staff` is a VIEW over `agent_registry` (old table: `academy_agent_staff_legacy_20261201`). Tests: `npm run test:agent-platform`; SQL harness: `PGLITE_DIR=~/.cache/lo-pglite node scripts/aoa00/pglite-harness.mjs`.
+
 ## Editing a season whose puzzles already exist (CC-LO-POSTGEN-CONFIG-GUARD-1.0, claude/lo-postgen-guard, 2026-10-06)
 
 Once `seasons.generated_at` is stamped, the season configuration splits in two.
