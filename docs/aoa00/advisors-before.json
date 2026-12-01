@@ -1,0 +1,15 @@
+{
+ "agent_findings": [
+  "INFO:rls_enabled_no_policy:academy_agent_staff"
+ ],
+ "by": {
+  "ERROR:rls_disabled_in_public": 1,
+  "ERROR:security_definer_view": 1,
+  "INFO:rls_enabled_no_policy": 618,
+  "WARN:anon_security_definer_function_executable": 12,
+  "WARN:authenticated_security_definer_function_executable": 12,
+  "WARN:extension_in_public": 7,
+  "WARN:function_search_path_mutable": 4
+ },
+ "total": 655
+}
