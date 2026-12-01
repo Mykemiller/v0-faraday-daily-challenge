@@ -161,16 +161,16 @@ test("PlatformClient errors never echo PostgREST `details` (row data)", async ()
 });
 
 test("no model name is hardcoded in the platform worker or handlers (P13-B)", () => {
-  for (const f of ["runner.ts", "handlers.ts", "client.ts", "../../app/api/cron/agent-worker/route.ts"]) {
+  for (const f of ["runner.ts", "handlers.ts", "client.ts", "agents/signal-pipeline.ts", "../../app/api/cron/agent-worker/route.ts"]) {
     const src = fs.readFileSync(path.join(HERE, f), "utf8");
     assert.doesNotMatch(src, /claude-(opus|sonnet|haiku|fable|mythos)-\d/, `${f} hardcodes a model id`);
   }
-  assert.deepEqual(Object.keys(AGENT_HANDLERS), [], "no agent handler ships with the platform");
+  assert.deepEqual(Object.keys(AGENT_HANDLERS), ["signal-pipeline"], "registered handlers");
 });
 
 test("agent worker route fails closed without CRON_SECRET", () => {
   const src = fs.readFileSync(path.join(HERE, "../../app/api/cron/agent-worker/route.ts"), "utf8")
     .split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
-  assert.match(src, /if \(!secret\)\s*\n?\s*return Response\.json\([^)]*status: 503/s);
+  assert.match(src, /if \(!secret\)\s*return Response\.json\([^)]*status: 503/);
   assert.doesNotMatch(src, /if \(secret && /, "must not use the fail-open guard");
 });

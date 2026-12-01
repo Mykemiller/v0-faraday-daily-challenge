@@ -1,0 +1,212 @@
+[
+ {
+  "k": "feed:mybroadband",
+  "c": "auth_or_blocked",
+  "s": 403
+ },
+ {
+  "k": "feed:the-information",
+  "c": "recovered",
+  "s": 200
+ },
+ {
+  "k": "feed:wikichip-fuse",
+  "c": "network",
+  "s": "network"
+ },
+ {
+  "k": "feed:sec-edgar-latest-filings",
+  "c": "auth_or_blocked",
+  "s": 403
+ },
+ {
+  "k": "feed:cloudflare-status",
+  "c": "dead_url",
+  "s": 404
+ },
+ {
+  "k": "feed:the-real-deal",
+  "c": "auth_or_blocked",
+  "s": 403
+ },
+ {
+  "k": "feed:smart-water-magazine",
+  "c": "rate_limited",
+  "s": 429
+ },
+ {
+  "k": "feed:zawya",
+  "c": "ambiguous",
+  "s": 200
+ },
+ {
+  "k": "feed:turbomachinery-international",
+  "c": "recovered",
+  "s": 200
+ },
+ {
+  "k": "feed:nrc-news-releases",
+  "c": "dead_url",
+  "s": 404
+ },
+ {
+  "k": "feed:tia",
+  "c": "auth_or_blocked",
+  "s": 403
+ },
+ {
+  "k": "feed:infrastructure-investor",
+  "c": "schema_change",
+  "s": 200
+ },
+ {
+  "k": "feed:submer-newsroom",
+  "c": "recovered",
+  "s": 200
+ },
+ {
+  "k": "feed:globenewswire",
+  "c": "auth_or_blocked",
+  "s": 403
+ },
+ {
+  "k": "feed:energy-voice",
+  "c": "auth_or_blocked",
+  "s": 403
+ },
+ {
+  "k": "feed:telecom-review",
+  "c": "recovered",
+  "s": 200
+ },
+ {
+  "k": "feed:dol-newsroom-rss",
+  "c": "schema_change",
+  "s": 200
+ },
+ {
+  "k": "feed:commercial-property-executive",
+  "c": "auth_or_blocked",
+  "s": 403
+ },
+ {
+  "k": "feed:hpcwire",
+  "c": "recovered",
+  "s": 200
+ },
+ {
+  "k": "feed:techtarget-searchdatacenter",
+  "c": "dead_url",
+  "s": 404
+ },
+ {
+  "k": "feed:jetcool-news",
+  "c": "schema_change",
+  "s": 200
+ },
+ {
+  "k": "feed:bls-latest-numbers",
+  "c": "auth_or_blocked",
+  "s": 403
+ },
+ {
+  "k": "feed:bls-program-news-releases",
+  "c": "auth_or_blocked",
+  "s": 403
+ },
+ {
+  "k": "feed:t-d-world",
+  "c": "dead_url",
+  "s": 404
+ },
+ {
+  "k": "feed:mitsubishi-power-news",
+  "c": "recovered",
+  "s": 200
+ },
+ {
+  "k": "feed:azure-status",
+  "c": "recovered",
+  "s": 200
+ },
+ {
+  "k": "feed:technode-global",
+  "c": "auth_or_blocked",
+  "s": 403
+ },
+ {
+  "k": "feed:gulf-business",
+  "c": "auth_or_blocked",
+  "s": 403
+ },
+ {
+  "k": "feed:aws-health-dashboard",
+  "c": "dead_url",
+  "s": 404
+ },
+ {
+  "k": "feed:smart-energy-international",
+  "c": "upstream_error",
+  "s": 503
+ },
+ {
+  "k": "feed:the-korea-herald",
+  "c": "recovered",
+  "s": 200
+ },
+ {
+  "k": "feed:cleantechnica",
+  "c": "recovered",
+  "s": 200
+ },
+ {
+  "k": "feed:dell-oro-group-blog-press",
+  "c": "recovered",
+  "s": 200
+ },
+ {
+  "k": "feed:techzine-global",
+  "c": "recovered",
+  "s": 200
+ },
+ {
+  "k": "feed:techpoint-africa",
+  "c": "auth_or_blocked",
+  "s": 403
+ },
+ {
+  "k": "feed:l-usine-digitale",
+  "c": "auth_or_blocked",
+  "s": 403
+ },
+ {
+  "k": "feed:eepower",
+  "c": "recovered",
+  "s": 200
+ },
+ {
+  "k": "feed:intel-newsroom",
+  "c": "dead_url",
+  "s": 404
+ },
+ {
+  "k": "feed:esi-africa",
+  "c": "recovered",
+  "s": 200
+ },
+ {
+  "k": "feed:crane-transport-briefing",
+  "c": "ambiguous",
+  "s": 200
+ },
+ {
+  "k": "feed:data-center-caf",
+  "c": "recovered",
+  "s": 200
+ },
+ {
+  "k": "feed:business-wire",
+  "c": "timeout",
+  "s": "timeout"
+ }
+]
