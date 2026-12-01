@@ -15,7 +15,7 @@ Also: only 42 of the 222 `error` sources have a `feed_url`; 180 have none.
 
 ## What shipped
 
-**Applied to prod** — `20261201205809_aoa01_signal_pipeline.sql` at 2026-12-01 21:00:50 UTC:
+**Applied to prod** — `20261201210050_aoa01_signal_pipeline.sql` at 2026-12-01 21:00:50 UTC:
 
 - `fn_effective_cadence`, `v_source_health` (healthy / stale / failing / error / unknown_cadence, `due`, `impact_rank`), `v_idf_subdomain_feed_health` (Q5 floor of 2 healthy feeds).
 - `signal_pipeline_sweeps` + `fn_signal_pipeline_sweep()` — the deterministic hourly sweep; the time series for the outcome measure. Anomalies: freshness drop ≥ 5 pts, new errors, more subdomains below the floor, poller < 12 runs/24 h.

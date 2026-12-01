@@ -1,4 +1,4 @@
--- FDY-377 rollback for 20261201205809_aoa01_signal_pipeline. One transaction.
+-- FDY-377 rollback for 20261201210050_aoa01_signal_pipeline. One transaction.
 -- Retires (repo rule: never DROP FUNCTION); sweep history kept.
 begin;
 select cron.unschedule('source-poller-run-b');

@@ -36,7 +36,7 @@ await db.exec(`
     ('f', 'source-poller','poller','active','event_driven', null, null, null, 0, '{}'),
     ('g', 'source-poller','poller','paused','daily',  null, null, null, 0, '{D3.1}');
 `);
-await db.exec(MIG("20261201205809_aoa01_signal_pipeline.sql"));
+await db.exec(MIG("20261201210050_aoa01_signal_pipeline.sql"));
 console.log("migrations applied");
 
 console.log("health model");
