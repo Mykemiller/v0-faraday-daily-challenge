@@ -1,0 +1,30 @@
+{
+ "agent_findings": [
+  "INFO:rls_enabled_no_policy:academy_agent_staff_legacy_20261201",
+  "INFO:rls_enabled_no_policy:agent_calls",
+  "INFO:rls_enabled_no_policy:agent_cost_reconciliation",
+  "INFO:rls_enabled_no_policy:agent_inbox",
+  "INFO:rls_enabled_no_policy:agent_leases",
+  "INFO:rls_enabled_no_policy:agent_memory",
+  "INFO:rls_enabled_no_policy:agent_memory_history",
+  "INFO:rls_enabled_no_policy:agent_model_prices",
+  "INFO:rls_enabled_no_policy:agent_model_routing",
+  "INFO:rls_enabled_no_policy:agent_outbox",
+  "INFO:rls_enabled_no_policy:agent_platform_flags",
+  "INFO:rls_enabled_no_policy:agent_questions",
+  "INFO:rls_enabled_no_policy:agent_registry",
+  "INFO:rls_enabled_no_policy:agent_routing_tests",
+  "INFO:rls_enabled_no_policy:agent_runs",
+  "INFO:rls_enabled_no_policy:agent_timers"
+ ],
+ "by": {
+  "ERROR:rls_disabled_in_public": 1,
+  "ERROR:security_definer_view": 1,
+  "INFO:rls_enabled_no_policy": 634,
+  "WARN:anon_security_definer_function_executable": 12,
+  "WARN:authenticated_security_definer_function_executable": 12,
+  "WARN:extension_in_public": 7,
+  "WARN:function_search_path_mutable": 4
+ },
+ "total": 671
+}
