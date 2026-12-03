@@ -1,3 +1,4 @@
+import { LIBRARY_URL } from "@/lib/library-url";
 // ── Behaviour-driven cross-sell teasers — DATA CONTRACT + selection seam ──────
 // Shipped OFF behind NEXT_PUBLIC_FARADAY_TEASERS (see TeaserSlot.tsx). This file
 // is the seam, not a full engine: selectTeaser() holds a few obvious placeholder
@@ -31,7 +32,7 @@ const TEASER_BY_GAME: Record<string, Teaser> = {
   "The Brief": {
     surface: "Briefing Library",
     copy: "Liked the brief? The Briefing Library is the full archive Faraday reads from.",
-    href: "/briefing-library",
+    href: LIBRARY_URL,
     slot: "scorecard",
   },
 };

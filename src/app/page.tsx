@@ -3,6 +3,7 @@ import BrandMark from "@/components/BrandMark";
 import GameIcon from "@/components/GameIcon";
 import { JwHomeTile } from "@/components/JwHomeTile";
 import { JW_HOME_URL } from "@/lib/jw-url";
+import { LIBRARY_URL } from "@/lib/library-url";
 import {
   TOKEN_PACKS,
   formatPackPrice,
@@ -29,7 +30,7 @@ import { SIGNAL_ROOM_URL, loadSignalRoomHealth, signalRoomTile } from "@/lib/sig
 const STOREFRONTS: { name: string; href: string; blurb: string; lede?: string; tag?: string; stat?: string; primary?: boolean; external?: boolean }[] = [
   { name: "Intelligent Alert", href: "/intelligent-alert", blurb: "Real-time alerts on the moves that matter, with the weekly Pulse briefing bundled in.", tag: "Includes weekly Pulse" },
   { name: "Faraday Predicts", href: "/predicts", blurb: "Faraday's dated, probability-weighted calls on the AI data center buildout — browse them by Theater or company, watch the ones you care about, and see every grade.", tag: "Scored" },
-  { name: "Briefing Library", href: "/briefing-library", blurb: "On-demand depth: the searchable archive of Faraday briefings and analysis.", tag: "Metered" },
+  { name: "Briefing Library", href: LIBRARY_URL, external: true, blurb: "On-demand depth: the searchable archive of Faraday briefings and analysis.", tag: "Metered" },
   { name: "Jurisdiction Watch", href: JW_HOME_URL, external: true, blurb: "Jurisdiction-level posture and permitting risk on a live choropleth.", tag: "Metered" },
   // Signal Room carries no tag here on purpose: "Live" and the 24-hour count are
   // filled in per request from the Signal Room's own health endpoint

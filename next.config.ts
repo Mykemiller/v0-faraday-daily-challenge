@@ -18,9 +18,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
-      // /briefing-library was the old stub route; /library is canonical for FBL 1.0
-      { source: "/briefing-library", destination: "/library", permanent: true },
-      { source: "/briefing-library/:path*", destination: "/library/:path*", permanent: true },
+      // The Briefing Library is its own app at library.faraday-intelligence.ai (FDY-579). The old stub
+      // route and this host's FBL 1.0 shelf root send visitors there. Temporary (307) so it can be undone.
+      { source: "/briefing-library", destination: "https://library.faraday-intelligence.ai/library", permanent: false },
+      { source: "/briefing-library/:path*", destination: "https://library.faraday-intelligence.ai/library", permanent: false },
+      { source: "/library", destination: "https://library.faraday-intelligence.ai/library", permanent: false },
       // Subscriber and product management moved to the Workbench "Admin" tab.
       { source: "/league-office/subscribers", destination: "https://faraday-stuff.com/#admin", permanent: false },
       { source: "/league-office/subscribers/:id", destination: "https://faraday-stuff.com/#admin", permanent: false },
